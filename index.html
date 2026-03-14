@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nickname Generator🛠️</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #121212;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .main-card {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px 30px rgb(255, 255, 255);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid #333;
+        }
+
+        #nickname {
+            font-size: 2.5rem;
+            color: #ff0000;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(0, 255, 150, 0.5);
+            font-weight: bold;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 1s;
+        }
+
+        .btn-main {
+            background: #00ff96;
+            color: #121212;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            background: #00db82;
+        }
+
+        .lists-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .list-column {
+            flex: 1;
+            background: #252525;
+            padding: 15px;
+            border-radius: 10px;
+            border-top: 4px solid #00ff96;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        li {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            margin-top: 10px;
+            background: #333;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .btn-add {
+            background: #444;
+            color: white;
+            padding: 8px;
+            margin-top: 5px;
+            width: 90%;
+        }
+
+        .btn-add:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-card">
+        <h1>Nickname Generator</h1>
+        <div id="nickname">???</div>
+        <button class="btn-main" onclick="generate()">Click for Nickname⚡</button>
+
+        <div class="lists-container">
+            <div class="list-column">
+                <h3>Прилагательные</h3>
+                <ul id="adjList"></ul>
+                <input type="text" id="adjInput" placeholder="Новое слово..." />
+                <button class="btn-add" onclick="addWord('adj')">+ Добавить</button>
+            </div>
+
+            <div class="list-column">
+                <h3>Существительные</h3>
+                <ul id="nounList"></ul>
+                <input type="text" id="nounInput" placeholder="Новое слово..." />
+                <button class="btn-add" onclick="addWord('noun')">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+<script>
+      // Начальные списки
+      let adjectives = ["Мега", "Турбо", "Злой", "Крутой"];
+      let nouns = ["Кот", "Танк", "Читер", "Босс"];
+
+      // Функция отрисовки списков на экране
+      function updateUI() {
+        const adjUl = document.getElementById("adjList");
+        const nounUl = document.getElementById("nounList");
+
+        adjUl.innerHTML = adjectives.map((w) => `<li>${w}</li>`).join("");
+        nounUl.innerHTML = nouns.map((w) => `<li>${w}</li>`).join("");
+      }
+
+      // Функция добавления слов
+      function addWord(type) {
+        if (type === "adj") {
+          const val = document.getElementById("adjInput").value;
+          if (val) {
+            adjectives.push(val);
+            document.getElementById("adjInput").value = "";
+          }
+        } else {
+          const val = document.getElementById("nounInput").value;
+          if (val) {
+            nouns.push(val);
+            document.getElementById("nounInput").value = "";
+          }
+        }
+        updateUI();
+      }
+
+      // Сама генерация
+      function generate() {
+        const a = adjectives[Math.floor(Math.random() * adjectives.length)];
+        const n = nouns[Math.floor(Math.random() * nouns.length)];
+        document.getElementById("nickname").innerText = a + " " + n;
+      }
+
+      // Запускаем отрисовку при старте
+      updateUI();
+    </script>
+</body>
+
+</html>
